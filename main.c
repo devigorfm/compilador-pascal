@@ -1,3 +1,10 @@
+/*
+ * Compilador Pascal - Compiladores (FUMEC)
+ * Integrantes:
+ *   Aline Aparecida Fernandes Madeira
+ *   Gustavo Santos Simoes
+ *   Igor Fagundes Martins
+ */
 #include <stdio.h>
 
 int main(int argc, char *argv[]) {

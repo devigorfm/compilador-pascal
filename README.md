@@ -1,16 +1,14 @@
 # Compilador Pascal em C
 
-Analisador lexico, sintatico e semantico para um subconjunto da linguagem Pascal.
-Trabalho da disciplina de Compiladores - Universidade FUMEC.
+Compilador desenvolvido em C para a linguagem Pascal, feito para a Atividade Autoinstrucional da disciplina de Compiladores da Universidade FUMEC.
 
-## Andamento
+Por enquanto o programa lê o arquivo-fonte passado por argumento e mostra o seu conteúdo.
 
-- [x] Leitura do arquivo-fonte
-- [ ] Analise lexica
-- [ ] Analise sintatica (declaracoes, comandos e expressoes) e AST
-- [ ] Funcoes e procedimentos no analisador sintatico
-- [ ] Tabela de simbolos com hash e escopos
-- [ ] Verificacao de tipos e de chamadas de funcao
+## Membros
+
+- Aline Aparecida Fernandes Madeira
+- Gustavo Santos Simões
+- Igor Fagundes Martins
 
 ## Como compilar
 
@@ -18,7 +16,7 @@ Trabalho da disciplina de Compiladores - Universidade FUMEC.
 make
 ```
 
-No Windows com MinGW: `mingw32-make`. Sem make:
+No Windows com MinGW, use `mingw32-make`. Sem o make:
 
 ```
 gcc -std=c99 -Wall -Wextra -o compilador main.c
@@ -32,8 +30,9 @@ gcc -std=c99 -Wall -Wextra -o compilador main.c
 
 No Windows: `.\compilador.exe testes\valido.pas`
 
-## Estrutura
+## Arquivos
 
-| Arquivo | Responsabilidade |
+| Arquivo | Descrição |
 |---|---|
-| `main.c` | Le o arquivo passado por argumento e chama as fases |
+| `main.c` | Lê o arquivo passado por argumento e mostra o conteúdo |
+| `testes/` | Arquivos Pascal usados nos testes |
