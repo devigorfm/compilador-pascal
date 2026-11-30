@@ -6,6 +6,8 @@
  *   Igor Fagundes Martins
  */
 #include <stdio.h>
+#include "lexer.h"
+#include "erros.h"
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
@@ -19,17 +21,23 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    int letra;
-    int linha = 1;
+    printf("========== ANALISE LEXICA ==========\n");
+    ListaTokens tokens;
+    analisarLexico(arquivo, &tokens);
+    fclose(arquivo);
+    imprimirTabelaTokens(&tokens);
 
-    while ((letra = fgetc(arquivo)) != EOF) {
-        putchar(letra);
-        if (letra == '\n') {
-            linha++;
-        }
+    imprimirTabelaErros();
+
+    int total = totalErros();
+    if (total == 0) {
+        printf("\nAnalise concluida sem erros.\n");
+    } else {
+        printf("\nAnalise terminou com %d erro(s).\n", total);
     }
 
-    fclose(arquivo);
-    printf("\nArquivo lido com sucesso.\n");
-    return 0;
+    liberarTokens(&tokens);
+    liberarErros();
+
+    return (total == 0) ? 0 : 1;
 }
