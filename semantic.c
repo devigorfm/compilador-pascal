@@ -4,6 +4,7 @@
 #include "semantic.h"
 #include "erros.h"
 
+// Regras de tipos e escopos da analise semantica do Pascal.
 #define TAMANHO_HASH 31
 #define MAX_PARAMETROS 20
 
