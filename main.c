@@ -7,6 +7,8 @@
  */
 #include <stdio.h>
 #include "lexer.h"
+#include "parser.h"
+#include "ast.h"
 #include "erros.h"
 
 int main(int argc, char *argv[]) {
@@ -23,9 +25,27 @@ int main(int argc, char *argv[]) {
 
     printf("========== ANALISE LEXICA ==========\n");
     ListaTokens tokens;
-    analisarLexico(arquivo, &tokens);
+    int errosLexicos = analisarLexico(arquivo, &tokens);
     fclose(arquivo);
     imprimirTabelaTokens(&tokens);
+
+    No *arvore = NULL;
+
+    // cada fase so roda se a anterior nao teve erro
+    if (errosLexicos > 0) {
+        printf("\nErros lexicos encontrados. Analise sintatica nao executada.\n");
+    } else {
+        printf("\n========== ANALISE SINTATICA ==========\n");
+        arvore = analisarSintatico(&tokens);
+
+        if (arvore == NULL) {
+            printf("\nO programa nao pertence a gramatica.\n");
+        } else {
+            printf("\nO programa pertence a gramatica.\n");
+            printf("\nARVORE SINTATICA ABSTRATA\n");
+            imprimirArvore(arvore, 0);
+        }
+    }
 
     imprimirTabelaErros();
 
@@ -36,6 +56,7 @@ int main(int argc, char *argv[]) {
         printf("\nAnalise terminou com %d erro(s).\n", total);
     }
 
+    liberarArvore(arvore);
     liberarTokens(&tokens);
     liberarErros();
 
