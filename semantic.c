@@ -172,6 +172,7 @@ static TipoDado verificarChamada(const No *chamada, int emExpressao) {
         erroSemantico(chamada, msg);
     }
 
+// Confere se a chamada recebeu a quantidade esperada de argumentos.
     if (chamada->totalFilhos != s->totalParametros) {
         snprintf(msg, sizeof(msg), "'%s' espera %d argumento(s), mas recebeu %d",
                  chamada->valor, s->totalParametros, chamada->totalFilhos);
