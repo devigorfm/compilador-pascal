@@ -14,6 +14,7 @@ static jmp_buf pontoDeRetorno;
 static No *bloco(void);
 static No *comando(void);
 static No *expressao(void);
+static No *subprograma(void);
 
 static const Token *atual(void) {
     return &tokens->itens[posicao];
@@ -104,6 +105,43 @@ static void declaracoesVar(No *pai) {
     } while (ehTipo(TK_ID));
 }
 
+static void parametros(No *subprog) {
+    consumir("(");
+    listaIdsComTipo(subprog, NO_PARAM);
+    while (eh(";")) {
+        avancar();
+        listaIdsComTipo(subprog, NO_PARAM);
+    }
+    consumir(")");
+}
+
+static No *subprograma(void) {
+    int ehFuncao = eh("function");
+    const Token *inicio = atual();
+    avancar();
+
+    const Token *nome = consumirID();
+    No *no = criarNo(ehFuncao ? NO_FUNCAO : NO_PROCEDIMENTO,
+                     nome->lexema, inicio->linha, inicio->coluna);
+
+    if (eh("(")) {
+        parametros(no);
+    }
+    if (ehFuncao) {
+        consumir(":");
+        no->tipoDado = tipo();
+    }
+    consumir(";");
+
+    declaracoesVar(no);
+    while (eh("function") || eh("procedure")) {
+        adicionarFilho(no, subprograma());
+    }
+    adicionarFilho(no, bloco());
+    consumir(";");
+    return no;
+}
+
 /* ---------- comandos ---------- */
 
 static void argumentos(No *chamada) {
@@ -155,7 +193,13 @@ static No *comando(void) {
             adicionarFilho(atrib, expressao());
             return atrib;
         }
-        erroSintatico("':='");
+        No *chamada = criarNo(NO_CHAMADA, t->lexema, t->linha, t->coluna);
+        if (eh("(")) {
+            argumentos(chamada);
+        } else if (!eh(";") && !eh("end") && !eh("else")) {
+            erroSintatico("':=' ou '('");
+        }
+        return chamada;
     }
 
     if (eh("if")) {
@@ -233,6 +277,11 @@ static No *fator(void) {
     }
     if (ehTipo(TK_ID)) {
         avancar();
+        if (eh("(")) {
+            No *chamada = criarNo(NO_CHAMADA, t->lexema, t->linha, t->coluna);
+            argumentos(chamada);
+            return chamada;
+        }
         return criarNo(NO_ID, t->lexema, t->linha, t->coluna);
     }
 
@@ -296,6 +345,9 @@ static No *programa(void) {
     consumir(";");
 
     declaracoesVar(raiz);
+    while (eh("function") || eh("procedure")) {
+        adicionarFilho(raiz, subprograma());
+    }
     adicionarFilho(raiz, bloco());
     consumir(".");
 

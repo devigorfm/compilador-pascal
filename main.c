@@ -9,6 +9,7 @@
 #include "lexer.h"
 #include "parser.h"
 #include "ast.h"
+#include "semantic.h"
 #include "erros.h"
 
 int main(int argc, char *argv[]) {
@@ -39,11 +40,15 @@ int main(int argc, char *argv[]) {
         arvore = analisarSintatico(&tokens);
 
         if (arvore == NULL) {
-            printf("\nO programa nao pertence a gramatica.\n");
+            printf("\nO programa nao pertence a gramatica. Analise semantica nao executada.\n");
         } else {
             printf("\nO programa pertence a gramatica.\n");
             printf("\nARVORE SINTATICA ABSTRATA\n");
             imprimirArvore(arvore, 0);
+
+            printf("\n========== ANALISE SEMANTICA ==========\n");
+            analisarSemantico(arvore);
+            imprimirTabelaSimbolos();
         }
     }
 
@@ -51,12 +56,13 @@ int main(int argc, char *argv[]) {
 
     int total = totalErros();
     if (total == 0) {
-        printf("\nAnalise concluida sem erros.\n");
+        printf("\nCompilacao concluida sem erros.\n");
     } else {
-        printf("\nAnalise terminou com %d erro(s).\n", total);
+        printf("\nCompilacao terminou com %d erro(s).\n", total);
     }
 
     liberarArvore(arvore);
+    liberarSemantico();
     liberarTokens(&tokens);
     liberarErros();
 
