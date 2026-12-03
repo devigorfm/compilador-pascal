@@ -357,6 +357,7 @@ static void visitarComando(const No *c) {
 /* ---------- declaracoes ---------- */
 
 static void declarar(const No *no, Categoria categoria) {
+    // Evita redeclarar nomes dentro do mesmo escopo.
     Simbolo *existente = buscarNoEscopoAtual(no->valor);
     if (existente != NULL) {
         char msg[200];
